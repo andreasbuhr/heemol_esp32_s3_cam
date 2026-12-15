@@ -1,0 +1,58 @@
+# Gas meter camera (heemol ESP32-S3 CAM)
+
+Goal: read an analog gas meter with a camera and send the reading to Home Assistant.
+
+**Status:** hello world. The firmware prints board information and a heartbeat over USB.
+Camera, Wi-Fi and Home Assistant are not implemented yet.
+
+## Hardware
+
+Read from the connected board:
+
+| Item  | Value                                  |
+|-------|----------------------------------------|
+| Chip  | ESP32-S3 rev v0.2, dual core, 240 MHz  |
+| Flash | 16 MB                                  |
+| PSRAM | 8 MB, octal                            |
+| USB   | Built-in USB Serial/JTAG (USB-C)       |
+
+### Expected pins (not yet verified on this board)
+
+Taken from the `freenove-esp32s3-n16r8` target of the AI-on-the-edge-device SLFork,
+which is meant for pin-compatible ESP32-S3-CAM boards.
+
+| Function                | GPIO                           |
+|-------------------------|--------------------------------|
+| Camera XCLK / PCLK      | 15 / 13                        |
+| Camera VSYNC / HREF     | 6 / 7                          |
+| Camera SDA / SCL        | 4 / 5                          |
+| Camera Y2..Y9           | 11, 9, 8, 10, 12, 18, 17, 16   |
+| SD card CLK / CMD / D0  | 39 / 38 / 40                   |
+| Status LED              | 2                              |
+| RGB LED (WS2812)        | 48                             |
+
+## Build and flash
+
+Requires [ESP-IDF](https://docs.espressif.com/projects/esp-idf/) v5.3 (tested with v5.3.4).
+
+```bash
+. ~/development/esp-idf/export.sh
+idf.py build
+idf.py -p /dev/cu.usbmodem101 flash monitor
+```
+
+Leave the monitor with `Ctrl+]`. If flashing cannot connect, hold the BOOT/IO0 button
+while pressing reset, then try again.
+
+Board settings live in `sdkconfig.defaults`. After changing them, delete the generated
+`sdkconfig` and rebuild.
+
+## Using AI-on-the-edge-device
+
+- [jomjol/AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) has no
+  ESP32-S3 release as of v16.1.0
+  ([issue](https://github.com/jomjol/AI-on-the-edge-device/issues/3927)).
+- [Slider0007's fork](https://github.com/Slider0007/AI-on-the-edge-device) (SLFork) ships
+  ESP32-S3 builds. `freenove-esp32s3-n16r8` matches this board's chip, flash and PSRAM.
+- It needs a FAT32 SD card of at most 32 GB for its configuration, web pages and models.
+- Its license allows private, non-commercial use only.

@@ -1,0 +1,16 @@
+# ESP-IDF build output (sdkconfig is generated from sdkconfig.defaults)
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Factory firmware dump, kept locally only
+backup/
+
+# Secrets such as Wi-Fi credentials
+secrets.h
+*.local
+
+.DS_Store
+.vscode/
+.cache/
