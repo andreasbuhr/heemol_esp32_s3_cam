@@ -19,7 +19,8 @@ Read from the connected board:
 
 ### Pins
 
-The camera pins are confirmed with `camera_test`. The SD card and LED pins are not tested yet.
+The camera pins are confirmed with `camera_test`. The SD card pins have the pull-up resistors
+expected for a card slot, but no card has been tried yet. The LED pins are not confirmed.
 All of them were taken from the `freenove-esp32s3-n16r8` target of the AI-on-the-edge-device SLFork,
 which is meant for pin-compatible ESP32-S3-CAM boards.
 
@@ -59,6 +60,29 @@ uv run --with pyserial camera_test/capture.py /dev/cu.usbmodem101
 ```
 
 This replaces the hello world firmware on the board.
+
+## Board self-test
+
+Tests memory, Wi-Fi reception, the camera, the LEDs and the SD slot wiring. It takes about
+two minutes and then keeps cycling the LEDs so that they can be checked by eye:
+
+```bash
+idf.py -C board_test -p /dev/cu.usbmodem101 flash
+uv run --with pyserial board_test/run.py /dev/cu.usbmodem101
+```
+
+Results from 2026-12-15, without an SD card:
+
+| Test                  | Result                                                             |
+|-----------------------|--------------------------------------------------------------------|
+| PSRAM                 | 8064 KB written and read twice, no errors                          |
+| Flash                 | Works at 8 MB and at the end of 16 MB                              |
+| Camera                | All pictures complete, up to 2048x1536 at 11 per second            |
+| Camera and Wi-Fi scan | 60 s, 823 pictures, no errors or restarts, chip at 51 °C           |
+| Wi-Fi reception       | Weak: strongest network at -75 dBm                                 |
+| Lens focus            | Nearby objects are blurry, needs adjusting for the meter distance  |
+| SD slot               | Pull-ups present on GPIO 38, 39 and 40, no card tried              |
+| LEDs                  | Not visible to the camera, check by eye                            |
 
 ## Factory firmware
 
