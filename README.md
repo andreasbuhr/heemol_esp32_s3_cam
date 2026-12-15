@@ -3,7 +3,7 @@
 Goal: read an analog gas meter with a camera and send the reading to Home Assistant.
 
 **Status:** hello world. The firmware prints board information and a heartbeat over USB.
-Camera, Wi-Fi and Home Assistant are not implemented yet.
+A separate `camera_test` app takes pictures. Wi-Fi and Home Assistant are not implemented yet.
 
 ## Hardware
 
@@ -15,10 +15,12 @@ Read from the connected board:
 | Flash | 16 MB                                  |
 | PSRAM | 8 MB, octal                            |
 | USB   | Built-in USB Serial/JTAG (USB-C)       |
+| Camera | OV3660                                |
 
-### Expected pins (not yet verified on this board)
+### Pins
 
-Taken from the `freenove-esp32s3-n16r8` target of the AI-on-the-edge-device SLFork,
+The camera pins are confirmed with `camera_test`. The SD card and LED pins are not tested yet.
+All of them were taken from the `freenove-esp32s3-n16r8` target of the AI-on-the-edge-device SLFork,
 which is meant for pin-compatible ESP32-S3-CAM boards.
 
 | Function                | GPIO                           |
@@ -46,6 +48,17 @@ while pressing reset, then try again.
 
 Board settings live in `sdkconfig.defaults`. After changing them, delete the generated
 `sdkconfig` and rebuild.
+
+## Camera test
+
+Flash the test app, then save a picture to `capture.jpg`:
+
+```bash
+idf.py -C camera_test -p /dev/cu.usbmodem101 flash
+uv run --with pyserial camera_test/capture.py /dev/cu.usbmodem101
+```
+
+This replaces the hello world firmware on the board.
 
 ## Using AI-on-the-edge-device
 
