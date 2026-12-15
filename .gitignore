@@ -4,9 +4,6 @@ sdkconfig
 sdkconfig.old
 managed_components/
 
-# Factory firmware dump, kept locally only
-backup/
-
 # Secrets such as Wi-Fi credentials
 secrets.h
 *.local

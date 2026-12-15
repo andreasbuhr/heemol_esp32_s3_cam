@@ -60,6 +60,17 @@ uv run --with pyserial camera_test/capture.py /dev/cu.usbmodem101
 
 This replaces the hello world firmware on the board.
 
+## Factory firmware
+
+`backup/factory_flash_16MB.bin` is a full copy of the flash as delivered (a camera web
+server demo by the manufacturer). To restore it:
+
+```bash
+uvx esptool --port /dev/cu.usbmodem101 write-flash 0 backup/factory_flash_16MB.bin
+```
+
+SHA-256: `60d7e2a491806591e7b334b884211bf0ec0badce931fb3f10db53a83fbc78ee4`
+
 ## Using AI-on-the-edge-device
 
 - [jomjol/AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) has no
